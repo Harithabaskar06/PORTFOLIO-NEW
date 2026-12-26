@@ -1,3 +1,5 @@
+import portfolioImage from './asset/portfolioimage.jpeg';
+
 // All of the site's text lives here.
 
 export const person = {
@@ -12,8 +14,8 @@ export const person = {
   stats: 'MERN & Web3 · Scalable products',
   available: 'Available for new work',
   replyTime: 'Usually replies within 24 hours',
-  // Your cut-out portrait. Save a transparent PNG as public/me.png and set this to '/me.png'.
-  photo: '',
+  // Main portrait image imported from src/asset/portfolioimage.jpeg.
+  photo: portfolioImage,
   // Shown in turn on the flip notepad.
   roles: ['Full-Stack Developer', 'React Developer', 'Node.js Engineer', 'Web3 Developer', 'MERN Developer'],
   // Links with an empty url are hidden.
