@@ -294,7 +294,7 @@ export const abilityCard = {
     { name: 'React / Next.js', score: 96 },
     { name: 'Node / Express', score: 95 },
     { name: 'MongoDB / SQL', score: 92 },
-    { name: 'Web3 Integration', score: 90 },
+    { name: 'Web3 Integration', score: 80 },
     { name: 'AI-Assisted Coding', score: 94 },
   ],
   pills: [
