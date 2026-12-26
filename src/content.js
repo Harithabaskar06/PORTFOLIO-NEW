@@ -13,7 +13,7 @@ export const person = {
   experience: '4+ years experience',
   stats: 'MERN & Web3 · AI-assisted development',
   available: 'Available for new work',
-  replyTime: 'Usually replies within 24 hours',
+  // replyTime: 'Usually replies within 24 hours',
   // Main portrait image imported from src/asset/portfolioimage.jpeg.
   photo: portfolioImage,
   // Shown in turn on the flip notepad.
@@ -291,16 +291,16 @@ export const story = {
 // THE SCORES BELOW ARE SAMPLES. Set your own, from 0 to 100.
 export const abilityCard = {
   skills: [
-    { name: 'React / Next.js', score: 92 },
-    { name: 'Node / Express', score: 90 },
-    { name: 'MongoDB / SQL', score: 86 },
-    { name: 'Web3 Integration', score: 84 },
-    { name: 'AI-Assisted Coding', score: 88 },
+    { name: 'React / Next.js', score: 96 },
+    { name: 'Node / Express', score: 95 },
+    { name: 'MongoDB / SQL', score: 92 },
+    { name: 'Web3 Integration', score: 90 },
+    { name: 'AI-Assisted Coding', score: 94 },
   ],
   pills: [
     { label: 'based', value: 'Sharjah' },
     { label: 'works', value: '4+ yrs' },
-    { label: 'replies', value: person.replyTime },
+    // { label: 'replies', value: person.replyTime },
   ],
   back: 'I build complete products across React, Node.js, databases, APIs, and Web3 integrations.',
 };
