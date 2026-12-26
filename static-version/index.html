@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nowsath | Frontend Engineer</title>
+<meta name="description" content="Portfolio of Nowsath, frontend engineer.">
+<script>
+  // Set the theme before first paint to avoid a flash.
+  try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<!-- Everything in [square brackets] is a placeholder: replace it with your own details. -->
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <a class="mark" href="#top">Nowsath</a>
+  <nav aria-label="Main">
+    <a href="#work">Work</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#contact">Contact</a>
+  </nav>
+  <div class="tools">
+    <button id="inspect" type="button" aria-pressed="false">Inspect</button>
+    <button id="theme" type="button">Dark</button>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <h1>I build interfaces that hold up when people actually use them.</h1>
+    <div class="hero-foot">
+      <p>I'm Nowsath, a frontend engineer based in [your city]. I care about fast pages, clear layouts and code the next person can read.</p>
+      <div class="actions">
+        <a class="button" href="#work">See my work</a>
+        <a class="link" href="#contact">Get in touch</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="work">
+    <h2>Selected work</h2>
+    <article class="project">
+      <div class="art art-a" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="copy">
+        <h3>[Project one]</h3>
+        <p>[What it does, who uses it, and the hardest problem you solved.]</p>
+        <p class="stack">[React, TypeScript, Node]</p>
+        <a class="link" href="#">View project<span class="sr"> one</span></a>
+      </div>
+    </article>
+    <article class="project">
+      <div class="art art-b" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="copy">
+        <h3>[Project two]</h3>
+        <p>[What it does, and what changed because you built it.]</p>
+        <p class="stack">[Next.js, Tailwind CSS]</p>
+        <a class="link" href="#">View project<span class="sr"> two</span></a>
+      </div>
+    </article>
+    <article class="project">
+      <div class="art art-c" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <div class="copy">
+        <h3>[Project three]</h3>
+        <p>[What it does, and what you would do differently now.]</p>
+        <p class="stack">[JavaScript, CSS]</p>
+        <a class="link" href="#">View project<span class="sr"> three</span></a>
+      </div>
+    </article>
+  </section>
+
+  <section id="skills" class="split">
+    <h2>What I work with</h2>
+    <dl>
+      <div><dt>Languages</dt><dd>[TypeScript, JavaScript, HTML, CSS]</dd></div>
+      <div><dt>Frameworks</dt><dd>[React, Next.js]</dd></div>
+      <div><dt>Quality</dt><dd>[Testing, accessibility, performance]</dd></div>
+      <div><dt>Tools</dt><dd>[Git, Figma, Vite]</dd></div>
+    </dl>
+  </section>
+
+  <section id="experience" class="split">
+    <h2>Experience</h2>
+    <ol>
+      <li><span class="when">[Year] to now</span><div><h3>[Job title], [Company]</h3><p>[One or two sentences on what you own and a result you can point to.]</p></div></li>
+      <li><span class="when">[Year] to [year]</span><div><h3>[Job title], [Company]</h3><p>[What you built and what you learned.]</p></div></li>
+    </ol>
+  </section>
+
+  <section id="contact" class="contact">
+    <h2>Have something that needs building?</h2>
+    <a class="mail" href="mailto:you@example.com">you@example.com</a>
+    <p><a class="link" href="#">GitHub</a> <a class="link" href="#">LinkedIn</a> <a class="link" href="#">Résumé</a></p>
+  </section>
+</main>
+<div id="readout" aria-hidden="true" hidden></div>
+<script src="script.js"></script>
+</body>
+</html>

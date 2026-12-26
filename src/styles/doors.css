@@ -1,0 +1,57 @@
+.doors { position: relative; margin-top: -2rem; overflow: hidden; background: var(--wall); }
+.doors-stage { position: relative; padding-top: 7.25rem; background: linear-gradient(var(--wall), var(--wall-hi) 60%, var(--wall)); }
+/* Skirting board */
+.doors-stage::after { content: ""; position: absolute; inset: auto 0 0; height: 1.6rem; background: var(--casing); border-top: 1px solid rgba(var(--fg-rgb), .18); box-shadow: inset 0 4px 0 -2px rgba(var(--fg-rgb), .1), 0 -6px 12px -6px rgba(26, 24, 24, .2); }
+.doors h2 { font-size: clamp(2.2rem, 7.4vw, 4.75rem); font-weight: 700; letter-spacing: -.03em; line-height: .95; text-align: center; }
+.doors-caption, .doors-dots { display: none; }
+.doors-row { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(4, 1fr); gap: 3.4rem; max-width: 88rem; margin: 3.4rem auto 0; padding-inline: var(--gutter); }
+.door-cell { position: relative; transition: opacity .5s; }
+.door-cell::before { content: ""; position: absolute; inset: -4.5rem -3rem 30%; background: radial-gradient(closest-side, var(--lamp), transparent); pointer-events: none; }
+.has-active .door-cell:not(.is-active) { opacity: .06; }
+.door-cell.is-active { z-index: 2; }
+
+.door { position: relative; display: block; width: 100%; aspect-ratio: .455; border-radius: 999px 999px 0 0; background: linear-gradient(90deg, rgba(0,0,0,.08), transparent 6% 94%, rgba(0,0,0,.1)), var(--casing); box-shadow: 0 0 0 1px rgba(26, 24, 24, .1), inset 0 0 0 4px rgba(255, 255, 255, .06), inset 0 2px 5px rgba(255, 255, 255, .35), 0 6px 26px rgba(26, 24, 24, .2); perspective: 1100px; }
+.door:focus-visible { outline-offset: 5px; }
+.door-room, .door-leaf { position: absolute; inset: .85rem .85rem 0; border-radius: 999px 999px 0 0; }
+.door-room { background: radial-gradient(ellipse at 70% 65%, #ffd29b, #f7ead8 45%, var(--room)); box-shadow: inset 8px 0 24px rgba(26, 24, 24, .3); }
+html[data-mode="dark"] .door-room { background: radial-gradient(ellipse at 90% 75%, #ffc89155, var(--room) 65%); }
+.door-leaf { transform-origin: 0 50%; transition: transform .9s var(--ease-spring); background-image: linear-gradient(100deg, rgba(255,255,255,.08), transparent 45%, rgba(0,0,0,.2)); box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .3), inset 2px 2px 2px rgba(255, 255, 255, .12); }
+.is-active .door-leaf { transform: rotateY(30deg); }
+.door-panel { position: absolute; inset: 4% 9% 3.5%; border-radius: 999px 999px 3px 3px; background: repeating-linear-gradient(90deg, rgba(0,0,0,.2) 0 1.5px, rgba(255,255,255,.05) 1.5px 3px, transparent 3px 9px); box-shadow: inset 2px 3px 5px rgba(0, 0, 0, .4), 1px 1px 1px rgba(255, 255, 255, .14); }
+.door-plate { position: absolute; left: 14%; right: 14%; top: 27%; display: grid; padding: .5em 0; background: linear-gradient(105deg, #b08a44, #ecd595 30%, #b48e49 55%, #e6cc88 80%, #a07a35); color: #33240c; font-size: clamp(.55rem, .78vw, .75rem); font-weight: 600; letter-spacing: .1em; line-height: 1.25; text-align: center; text-transform: uppercase; box-shadow: 0 2px 4px rgba(0, 0, 0, .45), inset 0 1px 0 #fff6; }
+.door-lever { position: absolute; right: 7%; top: 59.5%; width: 30%; height: clamp(5px, .55vw, 8px); border-radius: 9999px; background: linear-gradient(#f3dda0, #a17a34 60%, #6b4d1c); box-shadow: 0 4px 5px rgba(0, 0, 0, .4); }
+.door-lever::after { content: ""; position: absolute; right: -1px; top: 50%; width: clamp(12px, 1.35vw, 19px); aspect-ratio: 1; border-radius: 50%; transform: translateY(-50%); background: radial-gradient(circle at 35% 30%, #fbeab7, #b58d43 55%, #6b4d1c); box-shadow: 0 2px 4px rgba(0, 0, 0, .45); }
+.door-key { position: absolute; right: 8.5%; top: 66%; width: clamp(7px, .7vw, 10px); height: clamp(14px, 1.5vw, 21px); border-radius: 9999px; background: radial-gradient(circle at 50% 38%, #2a1c06 0 18%, transparent 20%), linear-gradient(90deg, #f0d894, #98712d); box-shadow: 0 2px 3px rgba(0, 0, 0, .4); }
+
+.door-info { position: absolute; top: 14%; left: calc(100% + 2.4rem); width: max(100%, 20rem); opacity: 0; visibility: hidden; transform: translateX(-1rem); transition: opacity .35s, transform .7s var(--ease-soft), visibility .35s; pointer-events: none; }
+.opens-left .door-info { left: auto; right: calc(100% + 2.4rem); transform: translateX(1rem); }
+.is-active .door-info { opacity: 1; visibility: visible; transform: none; }
+.door-info h3 { font-size: clamp(1.6rem, 2.4vw, 2.1rem); letter-spacing: -.02em; line-height: 1.1; }
+.door-info .mono { margin: .5rem 0 1.2rem; color: var(--soft-text); }
+.door-info ul { display: grid; gap: .7rem; font-size: 1rem; font-weight: 500; }
+.door-info li { display: flex; align-items: center; gap: .7rem; }
+.door-info li span { flex: none; display: grid; place-items: center; width: 1.15rem; height: 1.15rem; border-radius: 50%; background: var(--foreground); color: var(--background); font-size: .75rem; }
+.door-info li svg { stroke-width: 3; }
+
+.door-cursor { position: fixed; top: 0; left: 0; z-index: 60; padding: .6rem 1rem; border-radius: 9999px; background: var(--btn-bg); color: var(--btn-fg); font-size: .8125rem; font-weight: 500; opacity: 0; pointer-events: none; transition: opacity .2s; }
+.door-cursor.is-visible { opacity: 1; }
+
+@media (max-width: 860px) {
+  .doors-stage { padding-top: 5.5rem; padding-bottom: 5rem; }
+  .doors-stage::after { bottom: 5rem; }
+  .doors-stage::before { content: ""; position: absolute; inset: auto 0 0; height: 5rem; background: var(--surface); }
+  .doors h2 { text-align: left; }
+  .doors-caption { display: block; margin-top: 1.4rem; }
+  .doors-caption h3 { font-size: 1.5rem; letter-spacing: -.02em; }
+  .doors-caption .mono { color: var(--soft-text); font-size: .65rem; min-height: 1.5em; }
+  .doors-row { display: flex; gap: 2.2rem; margin-top: 0; padding: 2rem calc(50% - min(26vw, 7rem)) 0; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .doors-row::-webkit-scrollbar { display: none; }
+  .door-cell { flex: 0 0 min(52vw, 14rem); scroll-snap-align: center; }
+  .door-cell::before { inset: -2rem -1rem 40%; }
+  .door-info { display: none; }
+  .door-plate { font-size: .68rem; }
+  .doors-dots { position: absolute; z-index: 2; inset: auto 0 1.1rem; display: flex; justify-content: center; }
+  .doors-dots button { padding: 1rem .25rem; }
+  .doors-dots button::before { content: ""; display: block; width: .45rem; height: .45rem; border-radius: 9999px; background: rgba(var(--fg-rgb), .35); transition: width .3s; }
+  .doors-dots [aria-current="true"]::before { width: 1.5rem; background: var(--foreground); }
+}

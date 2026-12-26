@@ -1,0 +1,43 @@
+.hero { position: relative; z-index: 2; min-height: 100svh; display: flex; flex-direction: column; overflow: hidden; border-radius: 0 0 2rem 2rem; background: linear-gradient(165deg, #eeeae6, #e8e4e0 50%, #d8cdca); box-shadow: 0 24px 50px -24px rgba(26, 24, 24, .35); }
+html[data-mode="dark"] .hero { background: linear-gradient(165deg, #171515, #211d1d 55%, #1a1717); box-shadow: 0 24px 50px -20px #000; }
+.hero-main { flex: 1; display: grid; grid-template-columns: 1.25fr 1fr; gap: 2rem; }
+.hero-copy { align-self: center; padding: 6rem 0 2rem; position: relative; z-index: 2; min-width: 0; }
+.hero h1 { font-size: clamp(2.6rem, 7.4vw, 4.75rem); letter-spacing: -.02em; line-height: .98; margin: 1.6rem 0 1.9rem; white-space: nowrap; }
+.hero h1 > span { display: block; opacity: .5; }
+
+.hero-portrait { position: relative; min-width: 0; align-self: end; display: flex; justify-content: center; height: min(46rem, calc(100svh - 11rem), 54vw); }
+.hero-portrait > img, .hero-portrait > svg { height: 100%; width: auto; max-width: none; object-fit: contain; object-position: bottom; filter: grayscale(1) drop-shadow(0 20px 40px rgba(26, 24, 24, .3)); transition: filter .6s; }
+html[data-mode="dark"] .hero-portrait > :is(img, svg) { filter: drop-shadow(0 0 50px rgba(232, 214, 210, .2)); }
+.ability-pill { position: absolute; left: 6%; bottom: 14%; min-height: 2.75rem; padding: 0 1.1rem; border-radius: 9999px; border: 1px solid #ffffff26; background: rgba(26, 24, 24, .75); backdrop-filter: blur(12px); color: #f4f0ec; font-size: .8125rem; font-weight: 600; box-shadow: 0 10px 24px -12px rgba(0, 0, 0, .6); transition: transform .5s var(--ease-spring), border-color .3s; }
+.ability-pill:hover { transform: translateY(-3px) scale(1.04); border-color: var(--gold); }
+html[data-mode="dark"] .ability-pill { border-color: #e8e4e0aa; }
+
+.hero-bar { position: relative; z-index: 3; border-top: 1px solid rgba(var(--fg-rgb), .1); background: rgba(216, 205, 202, .35); }
+html[data-mode="dark"] .hero-bar { background: #1a1818; }
+.hero-bar .shell { display: flex; justify-content: space-between; align-items: center; gap: 1.5rem; min-height: 3.5rem; font-size: .75rem; font-weight: 500; letter-spacing: .025em; color: var(--soft-text); }
+.hero-bar button:hover { color: var(--foreground); }
+.hero-bar i { display: inline-block; font-style: normal; animation: nudge 1.4s ease-in-out infinite alternate; margin-left: .3rem; }
+
+/* Flip notepad */
+.pad { width: max-content; margin: 0 0 3rem .5rem; perspective: 1100px; font-size: clamp(1.45rem, 6.9vw, 3rem); color: #100f0f; }
+.pad-body { position: relative; transform: rotateX(6deg) rotateY(-6deg) rotate(-1deg); transform-style: preserve-3d; padding: .5em .5em .55em; border-radius: .3em; background: #f6f5f1;
+  box-shadow: 0 2px 0 #dcd8d0, 0 4px 0 #f1efe9, 0 6px 0 #d3cfc6, 0 8px 0 #efece6, 0 10px 0 #c9c4ba, 12px 17px 0 #0c0b0b, 14px 34px 36px -6px rgba(26, 24, 24, .5); }
+.pad-sizer { display: grid; visibility: hidden; }
+.pad-sizer span { grid-area: 1 / 1; }
+.pad-sizer span, .pad-sheet span { font-weight: 600; letter-spacing: -.03em; line-height: 1.2; white-space: nowrap; }
+.pad-sheet { position: absolute; inset: 0; padding: .5em; border-radius: .3em; background: linear-gradient(#efeee9, #f8f7f4 30%); }
+.pad-sheet small { position: absolute; right: .9em; bottom: .35em; font-size: clamp(.5rem, .2em, .625rem); font-weight: 600; letter-spacing: .12em; color: #77716c; }
+.pad-sheet.is-flipping { transform-origin: 50% 0; animation: flip .85s cubic-bezier(.45, .05, .35, 1) forwards; box-shadow: 0 10px 30px rgba(26, 24, 24, .25); }
+.pad-rings { position: absolute; inset: -.24em 1em auto; display: flex; justify-content: space-between; transform: translateZ(2px); }
+.pad-rings i { width: .2em; height: .5em; border-radius: 9999px; border: .055em solid #8b8b8b; border-right-color: #3d3d3d; border-top-color: #e4e4e4; box-shadow: 1px 2px 2px rgba(0, 0, 0, .25); }
+@media (min-width: 1200px) { .pad { font-size: 3.5rem; } }
+
+@media (max-width: 860px) {
+  .hero-main { grid-template-columns: 1fr; }
+  .hero-copy { padding: 7rem 0 0; }
+  .hero-portrait { height: clamp(21rem, 50svh, 30rem); justify-self: center; }
+  .ability-pill { left: 1.5rem; bottom: 10%; }
+  .hero-place { display: none; }
+}
+@keyframes flip { 0% { transform: rotateX(0); } 70% { opacity: 1; } 100% { transform: rotateX(172deg); opacity: 0; } }
+@keyframes nudge { to { transform: translateY(4px); } }
