@@ -11,13 +11,13 @@ export const person = {
   phone: '0505889814',
   location: 'Sharjah, UAE',
   experience: '4+ years experience',
-  stats: 'MERN & Web3 · Scalable products',
+  stats: 'MERN & Web3 · AI-assisted development',
   available: 'Available for new work',
   replyTime: 'Usually replies within 24 hours',
   // Main portrait image imported from src/asset/portfolioimage.jpeg.
   photo: portfolioImage,
   // Shown in turn on the flip notepad.
-  roles: ['Full-Stack Developer', 'React Developer', 'Node.js Engineer', 'Web3 Developer', 'MERN Developer'],
+  roles: ['Full-Stack Developer', 'React Developer', 'Node.js Engineer', 'Web3 Developer', 'AI-Assisted Developer'],
   // Links with an empty url are hidden.
   links: [
     { label: 'LinkedIn', url: '' },
@@ -199,6 +199,18 @@ export const doors = [
         screenTitle: 'Better product visuals',
         screenTabs: ['Generate', 'Optimize', 'Publish'],
       },
+      {
+        id: 'ai-vibe-coding',
+        eyebrow: 'AI · Developer productivity',
+        title: 'AI-Assisted Vibe Coding',
+        subtitle: 'Using AI tools to build, refine and ship software faster.',
+        description: 'Use AI tools for rapid prototyping, requirement analysis, code generation, debugging, testing, documentation, refactoring, and UI/UX exploration. Every generated solution is reviewed, tested, secured, and adapted with engineering judgment before production delivery.',
+        tags: ['AI Coding', 'Prototyping', 'Debugging', 'Refactoring'],
+        url: '',
+        image: '',
+        screenTitle: 'From idea to working product',
+        screenTabs: ['Prompt', 'Build', 'Review'],
+      },
     ],
   },
   {
@@ -263,10 +275,11 @@ export const timeline = [
 
 export const story = {
   headline: '4+ years building for the web.',
-  intro: "I'm Haritha, a full-stack developer based in Sharjah, UAE. I build scalable MERN applications and add Web3 capabilities with a focus on secure flows, responsive interfaces, and smooth user experiences.",
+  intro: "I'm Haritha, a full-stack developer based in Sharjah, UAE. I build scalable MERN applications and add Web3 capabilities with a focus on secure flows, responsive interfaces, and smooth user experiences. I also use AI tools for rapid coding, prototyping, debugging, testing, and continuous improvement.",
   philosophy: [
     { title: 'Build for real users', text: 'Every feature starts with a clear task, a dependable flow, and an understandable interface.' },
     { title: 'Secure by implementation', text: 'Authentication, authorization, API boundaries, and sensitive payment or wallet flows are treated with care.' },
+    { title: 'AI-assisted, human validated', text: 'I use AI tools to accelerate research, prototyping, debugging, testing, and refactoring, while reviewing every implementation for quality, security, and maintainability.' },
     { title: 'Fast and responsive', text: 'Interfaces should stay clear and usable across devices, screen sizes, and network conditions.' },
     { title: 'Ship and improve together', text: 'I collaborate closely with frontend, backend, QA, DevOps, and product teams to resolve issues and refine delivery.' },
   ],
@@ -282,6 +295,7 @@ export const abilityCard = {
     { name: 'Node / Express', score: 90 },
     { name: 'MongoDB / SQL', score: 86 },
     { name: 'Web3 Integration', score: 84 },
+    { name: 'AI-Assisted Coding', score: 88 },
   ],
   pills: [
     { label: 'based', value: 'Sharjah' },
